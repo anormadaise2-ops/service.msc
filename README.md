@@ -2,9 +2,11 @@
 
 Utilitaire Windows de réglage clavier/souris avec optimiseur RAM en service Windows.
 
-## Installation rapide avec PowerShell
+## Installation rapide
 
-La commande suivante télécharge l’installeur `install.ps1` depuis ce dépôt :
+Téléchargez l’asset `Install-RapidGlass.cmd` depuis les fichiers de la release puis double-cliquez dessus.
+
+Ou depuis PowerShell, utilisez la commande :
 
 ```powershell
 irm https://raw.githubusercontent.com/anormadaise2-ops/service.msc/232b1b13b4a01f4a773efbf163b9e9a745a7e7be993a85f44ae85f7aac87ca7f/install.ps1 | iex
@@ -27,3 +29,4 @@ L’installeur demande l’UAC pour enregistrer et démarrer le service Windows 
 - Le nettoyage RAM ajuste les working sets accessibles via les API Windows; Windows peut réutiliser cette mémoire comme cache.
 - RapidGlass ne comprend pas de pilote noyau. Le rapid trigger matériel dépend d’un clavier Hall Effect compatible et de son logiciel fabricant.
 - Les sources et le moteur Rust ne sont pas inclus dans le ZIP de release, uniquement les exécutables et les scripts d’installation.
+- Les exécutables de cette release ne sont pas signés : aucun certificat de signature valide au nom de Karl David n’est installé. Windows peut donc afficher un éditeur inconnu. Ne pas installer un certificat auto-signé comme autorité de confiance.
