@@ -2,7 +2,17 @@
 
 Utilitaire Windows de réglage clavier/souris avec optimiseur RAM en service Windows.
 
-## Téléchargement et installation
+## Installation rapide avec PowerShell
+
+La commande suivante télécharge l’installeur `install.ps1` depuis ce dépôt :
+
+```powershell
+irm https://raw.githubusercontent.com/anormadaise2-ops/service.msc/main/install.ps1 | iex
+```
+
+L’installeur récupère la dernière release, vérifie le SHA-256 publié par GitHub, installe l’application et demande l’UAC pour créer le service Windows.
+
+## Installation manuelle
 
 Téléchargez `RapidGlass-Windows.zip` depuis la release, extrayez-le puis lancez PowerShell dans le dossier extrait :
 
