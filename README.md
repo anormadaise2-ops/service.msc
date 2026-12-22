@@ -7,7 +7,7 @@ Utilitaire Windows de réglage clavier/souris avec optimiseur RAM en service Win
 La commande suivante télécharge l’installeur `install.ps1` depuis ce dépôt :
 
 ```powershell
-irm https://raw.githubusercontent.com/anormadaise2-ops/service.msc/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/anormadaise2-ops/service.msc/232b1b13b4a01f4a773efbf163b9e9a745a7e7be993a85f44ae85f7aac87ca7f/install.ps1 | iex
 ```
 
 L’installeur récupère la dernière release, vérifie le SHA-256 publié par GitHub, installe l’application et demande l’UAC pour créer le service Windows.
