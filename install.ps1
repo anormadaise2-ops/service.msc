@@ -1,5 +1,6 @@
 # RapidGlass one-line installer for Windows PowerShell 5.1 and PowerShell 7+
 # Usage: irm https://raw.githubusercontent.com/anormadaise2-ops/service.msc/main/install.ps1 | iex
+& {
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
@@ -68,4 +69,5 @@ try {
     throw
 } finally {
     Remove-Item -LiteralPath $workDir -Recurse -Force -ErrorAction SilentlyContinue
+}
 }
