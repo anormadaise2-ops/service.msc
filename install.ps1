@@ -1,5 +1,6 @@
 # RapidGlass one-line installer for Windows PowerShell 5.1 and PowerShell 7+
 # Usage: irm https://raw.githubusercontent.com/anormadaise2-ops/service.msc/main/install.ps1 | iex
+# Keep this script ASCII-only: Windows PowerShell 5.1 may decode irm text using a legacy code page.
 & {
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -23,7 +24,7 @@ $extractDir = Join-Path $workDir 'package'
 $archivePath = Join-Path $workDir 'RapidGlass-Windows.zip'
 
 try {
-    # Windows PowerShell 5.1 can default to TLS 1.0; GitHub requires TLS 1.2+.
+    # Windows PowerShell 5.1 may default to TLS 1.0; GitHub requires TLS 1.2+.
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     } catch { }
@@ -37,35 +38,35 @@ try {
     }
     $assets = @($release.assets | Where-Object { $_.name -eq 'RapidGlass-Windows.zip' })
     if ($assets.Count -ne 1) {
-        throw 'La dernière release GitHub ne contient pas exactement un asset RapidGlass-Windows.zip.'
+        throw 'Latest GitHub release must contain one RapidGlass-Windows.zip asset.'
     }
     $asset = $assets[0]
     $digestMatch = [regex]::Match([string]$asset.digest, '^sha256:([A-Fa-f0-9]{64})$')
     if (-not $digestMatch.Success) {
-        throw 'GitHub ne fournit pas de SHA-256 valide pour le paquet; installation annulée.'
+        throw 'GitHub did not provide a valid SHA-256 digest; installation cancelled.'
     }
     $expectedHash = $digestMatch.Groups[1].Value.ToLowerInvariant()
 
     New-Item -ItemType Directory -Force -Path $workDir, $extractDir | Out-Null
-    Write-Host ("Téléchargement de RapidGlass {0} depuis GitHub..." -f $release.tag_name) -ForegroundColor Cyan
+    Write-Host ("Downloading RapidGlass {0} from GitHub..." -f $release.tag_name) -ForegroundColor Cyan
     Invoke-WebRequest -UseBasicParsing -Uri $asset.browser_download_url -OutFile $archivePath
 
     $actualHash = Get-RapidGlassSha256 -Path $archivePath
     if ($actualHash -ne $expectedHash) {
-        throw "SHA-256 incorrect : paquet rejeté (attendu $expectedHash, reçu $actualHash)."
+        throw "SHA-256 mismatch; package rejected (expected $expectedHash, got $actualHash)."
     }
 
     Expand-Archive -LiteralPath $archivePath -DestinationPath $extractDir -Force
     $installer = Join-Path $extractDir 'Install-RapidGlass.ps1'
     if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
-        throw 'Paquet invalide : Install-RapidGlass.ps1 est absent.'
+        throw 'Invalid package: Install-RapidGlass.ps1 is missing.'
     }
 
-    Write-Host 'Installation de l’application et du service RAM. Acceptez la demande UAC qui va apparaître.' -ForegroundColor Cyan
+    Write-Host 'Installing RapidGlass and its RAM Windows service. Accept the UAC prompt.' -ForegroundColor Cyan
     & $installer -DesktopShortcut -InstallRamService
-    Write-Host 'RapidGlass est installé. Le service RAM Windows démarre automatiquement.' -ForegroundColor Green
+    Write-Host 'RapidGlass installed. The RAM Windows service is configured to start automatically.' -ForegroundColor Green
 } catch {
-    Write-Host ("Installation RapidGlass échouée : {0}" -f $_.Exception.Message) -ForegroundColor Red
+    Write-Host ("RapidGlass installation failed: {0}" -f $_.Exception.Message) -ForegroundColor Red
     throw
 } finally {
     Remove-Item -LiteralPath $workDir -Recurse -Force -ErrorAction SilentlyContinue
